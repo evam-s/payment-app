@@ -1,0 +1,79 @@
+<div class="d-flex justify-content-evenly">
+	<div class="nav-item dropdown" style="margin: 50px;">
+		<form role="payerSelector" class="d-flex">
+			<a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false" *ngIf="!payer">
+				Payer
+			</a>
+			<a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false" *ngIf="payer">
+				{{payer.Name}}
+			</a>
+			<ul class="dropdown-menu">
+				<a *ngIf="!accounts || accounts.length === 0" disabled>Loading...</a>
+				<li *ngFor="let acct of accounts; let i = index">
+					<a class="dropdown-item" (click)="selectPayer(acct);getBalance(payer)"
+						[class.disabled]="payee && payee.Id === acct.Id">
+						{{ i+1 }} - {{ acct.Name }}
+					</a>
+				</li>
+			</ul>
+		</form>
+	</div>
+	<div class="nav-item dropdown" style="margin: 50px;">
+		<form role="payeeSelector" class="d-flex">
+			<a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false" *ngIf="!payee">
+				Payee
+			</a>
+			<a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false" *ngIf="payee">
+				{{payee.Name}}
+			</a>
+			<ul class="dropdown-menu">
+				<a *ngIf="!accounts || accounts.length === 0" disabled>Loading...</a>
+				<li *ngFor="let acct of accounts; let i = index">
+					<a class="dropdown-item" (click)="selectPayee(acct)" [class.disabled]="payer && payer.Id === acct.Id">
+						{{ i+1 }} - {{ acct.Name }}
+					</a>
+				</li>
+			</ul>
+		</form>
+	</div>
+</div>
+<div *ngIf="payer" style="color: #cccccc; padding: 0 50px 10px;">
+	{{payer.Name}}'s account balance is <strong>{{payer.Currency}}{{payerBalance}}</strong>
+</div>
+<div class="payment-amount">
+	<form role="search" class="d-flex" style="margin: 0 50px;">
+		<!-- style="margin: top right bottom left" -->
+		<a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+			style="margin: 50px;" *ngIf="!currency">
+			Currency
+		</a>
+		<a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+			style="margin: 50px;" *ngIf="currency">
+			{{currency}}
+		</a>
+		<ul class="dropdown-menu">
+			<li *ngFor="let ccy of currencies; let i = index">
+				<a class="dropdown-item" (click)="selectCcy(ccy)">
+					{{ i+1 }} - {{ ccy }}
+				</a>
+			</li>
+		</ul>
+		<input type="number" class="form-control me-2" inputmode="numeric" placeholder="Enter Amount" aria-label="Amount"
+			[(ngModel)]="amount" name="amount" style="margin: 50px 50px 50px 0;">
+		<!-- name must be given to the form if ngModel is used. -->
+	</form>
+</div>
+<div class="d-flex">
+	<a *ngIf="!currency && false" style="color: #fa0505; padding: 10px;">
+		The Payee and Payer cannot be the same!
+	</a>
+</div>
+<div class="d-flex">
+	<a *ngIf="payer && payee && currency && amount" style="color: #cccccc; padding: 0 50px 10px;">
+		<strong>{{payer.Name}}</strong> is sending <strong>{{payee.Name}}</strong> <strong> {{currency}}{{amount}}</strong>
+	</a>
+</div>
+<div class="d-flex justify-content-evenly">
+	<button class="btn btn-success" type="submit" style="width: 25%; padding: 10px;"
+		[disabled]="!(payer && payee && currency && amount)" (click)="sendPaymentRequest()">Go!</button>
+</div>

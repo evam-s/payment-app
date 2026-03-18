@@ -1,0 +1,5 @@
+select,
+.border {
+	border-radius: 12px;
+	/* adjust px for more/less rounding */
+}

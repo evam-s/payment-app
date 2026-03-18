@@ -1,0 +1,28 @@
+select,
+.enquiry-search table {
+	border: 2px solid rgb(152, 152, 152);
+	border-radius: 12px;
+	border-collapse: separate;
+	margin: auto
+}
+
+/* select,
+.enquiry-search table thead,
+.enquiry-search table tbody {
+	border-right: 2px dotted rgb(152, 152, 152);
+} */
+
+select,
+.enquiry-search table thead tr th {
+	/* border: 1px solid rgb(0, 0, 0); */
+	border-right: 2px solid rgb(152, 152, 152);
+	padding: 2px;
+}
+
+select,
+.enquiry-search table tbody tr td {
+	/* border: 1px solid rgb(0, 0, 0); */
+	border-right: 2px solid rgb(152, 152, 152);
+	border-top: 2px solid rgb(152, 152, 152);
+	padding: 2px;
+}

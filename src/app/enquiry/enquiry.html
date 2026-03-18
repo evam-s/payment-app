@@ -1,0 +1,33 @@
+<div class="enquiry-search">
+	<form role="search" class="d-flex" (ngSubmit)="getEventLogs(searchedPo)" style="margin: 50px;">
+		<!-- style="margin: top right bottom left" -->
+		<input type="text" class="form-control me-2" type="search" placeholder="Search PO Number..." aria-label="Search"
+			[(ngModel)]="searchedPo" name="searchedPo">
+		<!-- name must be given to the form if ngModel is used. -->
+		<button class="btn btn-success" type="submit">Search</button>
+	</form>
+	<table class="table-striped" *ngIf="eventLogs?.length">
+		<thead class="text-center">
+			<tr>
+				<th>ReqId</th>
+				<th>EntityId</th>
+				<th>EventId</th>
+				<th>EventDate</th>
+				<th>EventRemark</th>
+				<th>AdditionalInfo</th>
+				<th class="border-end-0">Errors</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr *ngFor="let event of eventLogs">
+				<td class="border-start-0">{{event.ReqId}}</td>
+				<td>{{event.EntityId}}</td>
+				<td>{{event.EventId}}</td>
+				<td>{{event.EventDate}}</td>
+				<td>{{event.EventRemark}}</td>
+				<td>{{event.AdditionalInfo || "-"}}</td>
+				<td class="border-end-0">{{event.Errors || "-"}}</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
